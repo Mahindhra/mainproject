@@ -81,15 +81,24 @@ Evaluate all trained models on the held-out test split and sync real metrics to 
 .venv/bin/python AI_Model/evaluation/evaluate_models.py
 ```
 
-### 3. Run the Flask Backend
+### 3. Run Both Backend & Frontend Together (Recommended)
 
+From the project root:
+
+```bash
+npm run dev
+# Starts Flask API on http://127.0.0.1:5001 and Vite UI on http://localhost:5173
+```
+
+### 4. Or Run Separately
+
+**Flask Backend:**
 ```bash
 .venv/bin/python backend/app.py
 # Runs on http://127.0.0.1:5001
 ```
 
-### 4. Run the Frontend
-
+**Frontend:**
 ```bash
 cd frontend
 npm install

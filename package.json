@@ -3,7 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "scripts": {
-    "dev": "npm --prefix frontend run dev",
+    "dev": "node scripts/dev.mjs",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": ".venv/bin/python backend/app.py",
     "build": "npm --prefix frontend install && npm --prefix frontend run build && rm -rf dist && cp -R frontend/dist dist",
     "preview": "npm --prefix frontend run preview -- --host 0.0.0.0 --port ${PORT:-4173}",
     "start": "npm --prefix frontend run preview -- --host 0.0.0.0 --port ${PORT:-4173}"

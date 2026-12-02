@@ -63,6 +63,22 @@ def create_app() -> Flask:
     def serve_reports(filename: str):
         return send_from_directory(Config.REPORTS_DIR, filename)
 
+    frontend_dist = ROOT_DIR / "frontend" / "dist"
+
+    @app.route("/", defaults={"path": ""}, methods=["GET"])
+    @app.route("/<path:path>", methods=["GET"])
+    def serve_frontend(path: str):
+        if path.startswith(("api/", "uploads/", "reports/")):
+            return jsonify({"error": "Endpoint not found."}), 404
+        if frontend_dist.exists():
+            candidate = frontend_dist / path
+            if path and candidate.exists() and candidate.is_file():
+                return send_from_directory(frontend_dist, path)
+            index_file = frontend_dist / "index.html"
+            if index_file.exists():
+                return send_from_directory(frontend_dist, "index.html")
+        return jsonify({"service": "FloraVision AI Flask API", "status": "running"}), 200
+
     @app.errorhandler(mysql.connector.Error)
     def handle_mysql_error(err):
         return (
