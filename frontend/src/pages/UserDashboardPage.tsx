@@ -13,7 +13,7 @@ import { Award, Flower2, History, Sparkles, UserCheck } from 'lucide-react';
 import { DashboardShell } from '../components/DashboardShell';
 import { AnimatedCounter } from '../animations/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
-import { extractApiError, predictionService } from '../services/api';
+import { extractApiError, predictionService, resolveAssetUrl } from '../services/api';
 import type { PredictionHistoryItem, UserDashboardStats } from '../types';
 
 export const UserDashboardPage: React.FC = () => {
@@ -226,7 +226,7 @@ export const UserDashboardPage: React.FC = () => {
                         >
                           <td className="py-2.5 pr-3">
                             <img
-                              src={item.image_url}
+                              src={resolveAssetUrl(item.image_url)}
                               alt={item.predicted_species}
                               className="h-10 w-10 rounded-lg object-cover"
                             />

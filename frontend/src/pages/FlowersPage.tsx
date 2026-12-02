@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { Calendar, Flower2, Globe, Search, X } from 'lucide-react';
-import { extractApiError, flowerService } from '../services/api';
+import { extractApiError, flowerService, resolveAssetUrl } from '../services/api';
 import type { FlowerSpecies } from '../types';
 
 export const FlowersPage: React.FC = () => {
@@ -111,7 +111,7 @@ export const FlowersPage: React.FC = () => {
                 <div className="relative h-48 w-full overflow-hidden bg-gradient-to-br from-forest-900 via-forest-950 to-obsidian">
                   {flower.image_url ? (
                     <img
-                      src={flower.image_url}
+                      src={resolveAssetUrl(flower.image_url)}
                       alt={flower.common_name}
                       className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                     />
@@ -184,7 +184,7 @@ export const FlowersPage: React.FC = () => {
 
             {selected.image_url && (
               <img
-                src={selected.image_url}
+                src={resolveAssetUrl(selected.image_url)}
                 alt={selected.common_name}
                 className="mt-5 h-60 w-full rounded-2xl object-cover"
               />

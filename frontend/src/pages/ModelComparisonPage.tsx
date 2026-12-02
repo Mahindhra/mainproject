@@ -12,7 +12,7 @@ import {
   YAxis,
 } from 'recharts';
 import { AlertTriangle, Award, Cpu, Gauge, Timer } from 'lucide-react';
-import { extractApiError, modelService } from '../services/api';
+import { extractApiError, modelService, resolveAssetUrl } from '../services/api';
 import type { ModelDetail } from '../types';
 
 export const ModelComparisonPage: React.FC = () => {
@@ -336,7 +336,7 @@ export const ModelComparisonPage: React.FC = () => {
                     </div>
                     {selected.report_charts?.confusion_matrix ? (
                       <img
-                        src={selected.report_charts.confusion_matrix}
+                        src={resolveAssetUrl(selected.report_charts.confusion_matrix)}
                         alt={`${selected.model_name} confusion matrix`}
                         className="mt-4 w-full rounded-xl border border-emerald-500/20"
                       />
@@ -467,7 +467,7 @@ export const ModelComparisonPage: React.FC = () => {
                       Generated Evaluation Benchmark Chart
                     </h3>
                     <img
-                      src={comparisonChart}
+                      src={resolveAssetUrl(comparisonChart)}
                       alt="Model comparison benchmark chart"
                       className="mt-4 max-h-[420px] w-full rounded-xl object-contain"
                     />

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Eye, Layers, Sparkles } from 'lucide-react';
 import type { PredictionResult } from '../types';
+import { resolveAssetUrl } from '../services/api';
 
 export const ExplainableAIPage: React.FC = () => {
   const [latest, setLatest] = useState<PredictionResult | null>(null);
@@ -105,17 +106,17 @@ export const ExplainableAIPage: React.FC = () => {
                   {
                     title: '1. Original Specimen',
                     caption: 'Unmodified RGB input passed into preprocessing.',
-                    src: latest.gradcam.original_url,
+                    src: resolveAssetUrl(latest.gradcam.original_url),
                   },
                   {
                     title: '2. Grad-CAM Heatmap',
                     caption: 'Warm amber/red pixels indicate highest positive gradient weight.',
-                    src: latest.gradcam.heatmap_url,
+                    src: resolveAssetUrl(latest.gradcam.heatmap_url),
                   },
                   {
                     title: '3. Combined Explanation',
                     caption: 'Spatial overlay aligning model attention with flower anatomy.',
-                    src: latest.gradcam.overlay_url,
+                    src: resolveAssetUrl(latest.gradcam.overlay_url),
                   },
                 ].map((panel) => (
                   <div

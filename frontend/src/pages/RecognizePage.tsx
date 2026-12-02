@@ -11,7 +11,7 @@ import {
   UploadCloud,
   X,
 } from 'lucide-react';
-import { extractApiError, modelService, predictionService } from '../services/api';
+import { extractApiError, modelService, predictionService, resolveAssetUrl } from '../services/api';
 import type { ModelDetail, PredictionResult } from '../types';
 import { MagneticButton } from '../animations/MotionPrimitives';
 import { useAuth } from '../context/AuthContext';
@@ -452,9 +452,9 @@ export const RecognizePage: React.FC = () => {
 
                     <div className="mt-4 grid gap-4 sm:grid-cols-3">
                       {[
-                        { label: 'Original', src: result.gradcam.original_url },
-                        { label: 'Grad-CAM Heatmap', src: result.gradcam.heatmap_url },
-                        { label: 'Blended Overlay', src: result.gradcam.overlay_url },
+                        { label: 'Original', src: resolveAssetUrl(result.gradcam.original_url) },
+                        { label: 'Grad-CAM Heatmap', src: resolveAssetUrl(result.gradcam.heatmap_url) },
+                        { label: 'Blended Overlay', src: resolveAssetUrl(result.gradcam.overlay_url) },
                       ].map((panel) => (
                         <div
                           key={panel.label}
